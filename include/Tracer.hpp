@@ -68,7 +68,7 @@ public:
 
       switch (psx::classifyStop(m_status)) {
       case psx::StopKind::Ended: {
-        if (m_pid != m_cPid) {
+        if (m_pid == m_cPid) {
           m_exitcode = WIFEXITED(m_status)     ? WEXITSTATUS(m_status)
                        : WIFSIGNALED(m_status) ? 128 + WTERMSIG(m_status)
                                                : 1;
