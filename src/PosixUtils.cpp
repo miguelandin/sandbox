@@ -238,7 +238,7 @@ bool psx::mountTmpfsDirs() {
 
 bool psx::mountTmpfsDir(const char *path) {
     auto res = mount("tmpfs", path, "tmpfs", MS_NOSUID | MS_NODEV, "size=1m,mode=755");
-  if (res != 0 && res != ENOENT) {
+  if (res != 0 && errno != ENOENT) {
     std::perror(std::format("couldn't mount tmpfs at {}", path).c_str());
     return false;
   }
