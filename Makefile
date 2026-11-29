@@ -4,7 +4,8 @@ OBJ_DIR=obj
 BIN_DIR=bin
 HDR_DIR=include
 TEST_DIR=tests
-OUTPUT=$(BIN_DIR)/sandbox
+APP_NAME = sandbox
+OUTPUT=$(BIN_DIR)/$(APP_NAME)
 
 CXXFLAGS=-O3 -std=c++23 -Wall -Wextra -I$(HDR_DIR) -MMD -MP
 LDLIBS=-lseccomp
@@ -45,6 +46,12 @@ test: $(OUTPUT) $(TEST_BINS)
 clean:
 	rm -rf $(OBJ_DIR) $(BIN_DIR) $(TEST_DIR)/bin
 
-.PHONY: clean test
+install: $(OUTPUT)
+	install -Dm755 $(OUTPUT) $(HOME)/.local/bin/$(APP_NAME)
+
+uninstall:
+	rm $(HOME)/.local/bin/$(APP_NAME)
+
+.PHONY: clean test install uninstall
 
 -include $(DEP_FILES)
